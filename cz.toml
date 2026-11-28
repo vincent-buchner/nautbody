@@ -1,0 +1,33 @@
+[tool.commitizen]
+name = "cz_customize"
+
+[tool.commitizen.customize]
+message_template = "{{change_type}}(#{{issue}}): {{message}}"
+example = "feat(#12): add oxygen tracking endpoint"
+schema = "<type>(#<issue>): <description>"
+schema_pattern = '^(feat|fix|docs|refactor|test|build|chore|revert)\(#\d+\): .+'
+
+[[tool.commitizen.customize.questions]]
+type = "list"
+name = "change_type"
+message = "Select the type of change"
+choices = [
+  { value = "feat", name = "feat: a new feature" },
+  { value = "fix", name = "fix: a bug fix" },
+  { value = "docs", name = "docs: documentation only" },
+  { value = "refactor", name = "refactor: neither a fix nor a feature" },
+  { value = "test", name = "test: adding or fixing tests" },
+  { value = "build", name = "build: build system, dependencies, or ci" },
+  { value = "chore", name = "chore: other maintenance" },
+  { value = "revert", name = "revert: revert a previous commit" },
+]
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "issue"
+message = "Issue number (digits only):"
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "message"
+message = "Short description:"
