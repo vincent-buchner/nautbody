@@ -31,11 +31,15 @@ pythonpath = ["."]
 venvPath = "/workspace"
 venv = ".venv"
 
+[tool.uv]
+default-groups = ["dev", "tooling"]
+
 [tool.uv.sources]
 chatterbox-tts = { git = "https://github.com/resemble-ai/chatterbox.git" }
 
 [dependency-groups]
 dev = ["pre-commit>=4.6.2", "pytest>=9.1.1", "ruff>=0.16.3"]
+tooling = ["commitizen>=4.19.4", "pre-commit>=4.6.2", "ruff>=0.16.3"]
 
 [tool.ruff]
 line-length = 88

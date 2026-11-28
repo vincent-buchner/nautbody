@@ -10,3 +10,9 @@ repos:
     rev: v8.24.3
     hooks:
       - id: gitleaks
+
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v4.19.4
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
