@@ -3,7 +3,7 @@ name: Commit messages
 on:
   pull_request:
   push:
-    branhes: [main]
+    branches: [main]
 
 jobs:
   check-commits:
@@ -27,5 +27,5 @@ jobs:
       - name: Validate Push Commits
         if: github.event_name == 'push'
         run: >
-          uv run --project backend --onlu-group tooling --no-sync
+          uv run --project backend --only-group tooling --no-sync
           cz check --rev-range "${{ github.event.before }}..${{ github.event.after }}"
