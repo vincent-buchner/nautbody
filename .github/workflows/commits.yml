@@ -2,6 +2,8 @@ name: Commit messages
 
 on:
   pull_request:
+  push:
+    branches: [main]
 
 jobs:
   check-commits:
@@ -16,7 +18,14 @@ jobs:
       - name: Install tooling group only
         run: uv sync --project backend --only-group tooling --locked
 
-      - name: Validate commit messages
+      - name: Validate PR commits
+        if: github.event_name == 'pull_request'
         run: >
           uv run --project backend --only-group tooling --no-sync
           cz check --rev-range origin/${{ github.base_ref }}..${{ github.event.pull_request.head.sha }}
+
+      - name: Validate Push Commits
+        if: github.event_name == 'push'
+        run: >
+          uv run --project backend --only-group tooling --no-sync
+          cz check --rev-range "${{ github.event.before }}..${{ github.event.after }}"
