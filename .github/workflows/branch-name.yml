@@ -11,7 +11,7 @@ jobs:
         env:
           BRANCH: ${{ github.head_ref }}
         run: |
-          echo "$BRANCH" | grep -Eq '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore)/[0-9]+-[a-z0-9-]+$' || {
+          echo "$BRANCH" | grep -Eq '^(feat|fix|docs|refactor|test|build|chore|revert)/[0-9]+-[A-Za-z]+(-[A-Za-z]+)*$' || {
             echo "Branch '$BRANCH' must look like <type>/<id of issue>-<description> (i.e feat/23-my-short-description)"
             exit 1
           }
