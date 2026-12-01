@@ -1,0 +1,17 @@
+name: Branch name
+
+on:
+  pull_request:
+
+jobs:
+  check-branch-name:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate Branch Name
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          echo "$BRANCH" | grep -Eq '^(feat|fix|docs|refactor|test|build|chore|revert)/[0-9]+-[A-Za-z]+(-[A-Za-z]+)*$' || {
+            echo "Branch '$BRANCH' must look like <type>/<id of issue>-<description> (i.e feat/23-my-short-description)"
+            exit 1
+          }
