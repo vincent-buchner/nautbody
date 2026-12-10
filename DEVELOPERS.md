@@ -7,9 +7,10 @@
 - [Local Development](#local-development)
   - [Fork the repo](#fork-the-repo)
   - [Clone the repo](#clone-the-repo)
-  - [Running the Frontend](#running-the-frontend)
-  - [Running the Backend - Web Server](#running-the-backend---web-server)
-  - [Running the Backend - CLI](#running-the-backend---cli)
+  - [Running the App(s)](#running-the-apps)
+    - [Running the Frontend](#running-the-frontend)
+    - [Running the Backend - Web Server](#running-the-backend---web-server)
+    - [Running the Backend - CLI](#running-the-backend---cli)
 - [Creating Pull Request](#creating-pull-request)
 - [Issue Assignment](#issue-assignment)
 
@@ -75,7 +76,9 @@ cd nautbody
 just setup
 ```
 
-### Running the Frontend
+### Running the App(s)
+
+#### Running the Frontend
 
 From the root of the repo:
 
@@ -95,7 +98,7 @@ pnpm --dir web dev
 
 It serves the app at http://localhost:3000. Run `just setup-frontend` first if you haven't installed the dependencies.
 
-### Running the Backend - Web Server
+#### Running the Backend - Web Server
 
 From the root of the repo:
 
@@ -117,7 +120,7 @@ PYTHONPATH=backend/src uv run --project backend uvicorn gateway.api.main:app --r
 
 It serves on http://127.0.0.1:8000, with a health check at `/health` and interactive docs at `/docs`. The first startup takes about 20 seconds because the models load on import. You'll need `just setup-backend` and a `GROQ_API_KEY` in your root `.env`.
 
-### Running the Backend - CLI
+#### Running the Backend - CLI
 
 From the root of the repo:
 
@@ -135,6 +138,8 @@ uv run --directory backend python src/gateway/cli/main.py
 - `python src/gateway/cli/main.py` — the mic → STT → LLM → TTS loop. It prints `Listening...` and runs until Ctrl+C.
 
 This one needs a microphone and speakers, so it won't work in a headless container. It uses the same `just setup-backend` and `.env` setup as the web server.
+
+> **Note:** These apps run separately, each in its own terminal. You'll need the relevant ones running at the same time for them to interact. In the future, it would be worth adding Dockerfiles for the apps and using Docker Compose to orchestrate them together.
 
 ## Creating Pull Request
 
