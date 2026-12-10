@@ -7,6 +7,10 @@
 - [Local Development](#local-development)
   - [Fork the repo](#fork-the-repo)
   - [Clone the repo](#clone-the-repo)
+  - [Running the App(s)](#running-the-apps)
+    - [Running the Frontend](#running-the-frontend)
+    - [Running the Backend - Web Server](#running-the-backend---web-server)
+    - [Running the Backend - CLI](#running-the-backend---cli)
 - [Creating Pull Request](#creating-pull-request)
 - [Issue Assignment](#issue-assignment)
 
@@ -71,6 +75,71 @@ git clone https://github.com/<your-username>/nautbody.git
 cd nautbody
 just setup
 ```
+
+### Running the App(s)
+
+#### Running the Frontend
+
+From the root of the repo:
+
+```bash
+just run-frontend
+```
+
+That runs:
+
+```bash
+pnpm --dir web dev
+```
+
+- `pnpm` — the frontend package manager.
+- `--dir web` — run in `web/` without changing your shell's directory, so pnpm finds `web/package.json`.
+- `dev` — Nuxt's dev server with hot reload.
+
+It serves the app at http://localhost:3000. Run `just setup-frontend` first if you haven't installed the dependencies.
+
+#### Running the Backend - Web Server
+
+From the root of the repo:
+
+```bash
+just run-backend
+```
+
+That runs:
+
+```bash
+PYTHONPATH=backend/src uv run --project backend uvicorn gateway.api.main:app --reload --reload-dir backend/src
+```
+
+- `PYTHONPATH=backend/src` — puts the app's source directory on Python's import path. The backend isn't installed as a package, so `gateway` isn't importable without it.
+- `uv run --project backend` — runs in the backend's virtualenv (`backend/.venv`) while keeping your working directory at the repo root.
+- `uvicorn gateway.api.main:app` — serves the `app` object from `backend/src/gateway/api/main.py`.
+- `--reload` — restart the server when code changes.
+- `--reload-dir backend/src` — only watch backend source, not the whole repo (which would include `web/node_modules`).
+
+It serves on http://127.0.0.1:8000, with a health check at `/health` and interactive docs at `/docs`. The first startup takes about 20 seconds because the models load on import. You'll need `just setup-backend` and a `GROQ_API_KEY` in your root `.env`.
+
+#### Running the Backend - CLI
+
+From the root of the repo:
+
+```bash
+just run-cli
+```
+
+That runs:
+
+```bash
+uv run --directory backend python src/gateway/cli/main.py
+```
+
+- `--directory backend` — change into `backend/` before running. The CLI inserts a relative `src` on the import path, so it has to start from there.
+- `python src/gateway/cli/main.py` — the mic → STT → LLM → TTS loop. It prints `Listening...` and runs until Ctrl+C.
+
+This one needs a microphone and speakers, so it won't work in a headless container. It uses the same `just setup-backend` and `.env` setup as the web server.
+
+> **Note:** These apps run separately, each in its own terminal. You'll need the relevant ones running at the same time for them to interact. In the future, it would be worth adding Dockerfiles for the apps and using Docker Compose to orchestrate them together.
 
 ## Creating Pull Request
 

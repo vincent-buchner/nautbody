@@ -18,6 +18,19 @@ setup-frontend: setup-commitable
 # Sets up both backend and frontend
 setup: setup-backend setup-frontend
 
+# Runs the frontend service dev server
+run-frontend:
+  pnpm --dir web dev
+
+# Runs the backend service dev server
+run-backend:
+  PYTHONPATH=backend/src uv run --project backend uvicorn gateway.api.main:app --reload --reload-dir backend/src
+
+# Runs the backend service CLI
+run-cli:
+  uv run --directory backend python src/gateway/cli/main.py
+
+# Runs commit and commit msg walktrhough
 commit:
   {{tooling}} cz commit
 
