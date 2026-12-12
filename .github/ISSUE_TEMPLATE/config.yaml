@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/vincent-buchner/nautbody/security/advisories/new
+    about: Report vulnerabilities privately following SECURITY.md. Do not open a public issue.
+  - name: Issues and discussions
+    url: https://github.com/vincent-buchner/nautbody/issues
+    about: Search existing reports, discuss bugs and features, or ask a question.

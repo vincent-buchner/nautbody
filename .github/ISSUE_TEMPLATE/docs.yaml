@@ -1,0 +1,37 @@
+name: Documentation
+description: Suggest a documentation change or additional guide for the Nautbody repo.
+type: Docs
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to fill out this issue!
+  - type: checkboxes
+    id: documentation_is
+    attributes:
+      label: Documentation is
+      options:
+        - label: Missing
+        - label: Outdated
+        - label: Confusing
+        - label: Not sure?
+  - type: textarea
+    id: description
+    attributes:
+      label: Explain in Detail
+      description: A clear and concise description of your suggestion.
+      placeholder: The description of ... page is not clear. I thought it meant ... but it wasn't.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Your Suggestion for Changes
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: If you have a reproduction, like how the current docs might've mislead you or if you got stuck on a piece with no docs, please walk us through your steps here!
+      placeholder: I started here ... and by the time I got to this section... it was in different place than the docs proposed or I got stuck.

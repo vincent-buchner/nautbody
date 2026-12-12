@@ -1,0 +1,80 @@
+name: Feature Request
+description: Propose a new capability or meaningful improvement to Nautbody
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a feature for Nautbody. Before opening this issue,
+        search the existing issues and discussions to avoid duplicates, and keep
+        the request focused on one feature. Describe the intended outcome first,
+        then the implementation direction. An issue must be opened up first before a PR is to be accepted.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal and Reasoning
+      description: |
+        A short, concise explanation of what the feature accomplishes, who it is
+        for, and why it matters. Focus on the intended outcome rather than
+        implementation details.
+
+        Reason: What is the current state and why the work is necessary.
+
+        Keep the language light and clear so developers from different
+        backgrounds can follow the intent without confusion.
+      placeholder: |
+        I would like to <GOAL>... the reason for this is <REASON>.
+    validations:
+      required: true
+
+  - type: textarea
+    id: approach
+    attributes:
+      label: Approach
+      description: |
+        Give the general implementation direction. Call out the layers involved
+        and any technical considerations.
+      placeholder: |
+        - Backend:
+        - Frontend:
+        - Domain entities/relationships:
+        - Events/signals or ports touched:
+        - Risks/tradeoffs:
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope / Acceptance Criteria
+      description: |
+        Define the boundaries of the work and the conditions that determine when
+        the issue is complete. Keep acceptance criteria concrete and testable.
+      value: |
+        **In scope**
+        - [ ] ...
+
+        **Out of scope**
+        - ...
+
+        **Acceptance criteria**
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: links
+    attributes:
+      label: Links and Sources
+      description: |
+        Include relevant references and explain why each one matters. Point to
+        the specific section or portion that informs the proposed work. Examples
+        include related issues or pull requests, external specs or API docs,
+        design notes, papers, screenshots, online articles, and repo markdown files and documentation.
+      placeholder: |
+        - [Source title](https://example.com): why it is relevant; the specific
+          section or portion that informs this request.
+        - Related issue or pull request: #...
+    validations:
+      required: false
