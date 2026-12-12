@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a bug or revert back the latest release
+body:
+  - type: input
+    id: system-settings
+    attributes:
+      label: System settings and version
+      description: |
+        How are you running Nautbody? What version of Nautbody are you using? (version or latest commit id)
+      placeholder: ex. Fedora Linux x64 uv version 0.12.3 pnpm 12.28.0 node 22.22.1
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: |
+        Please describe the issue and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner.
+        If this matter is security related, reference our SECURITY.md.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: How can we reproduce it (as minimally and precisely as possible)?
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Information
+      description: |
+        Any additional information that may help us address the bug sooner (when did you first notice the bug, was it working before etc)

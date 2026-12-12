@@ -1,0 +1,96 @@
+name: Maintenance
+description: Propose refactoring, testing, build tooling, or general maintenance work
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      description: |
+        Whether the issue concerns refactoring, testing, build tooling, or general maintenance.
+      options:
+        - Refactoring
+        - Testing
+        - Build tooling
+        - General maintenance
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: affected-pieces
+    attributes:
+      label: Affected Pieces
+      description: |
+        Relevant areas such as the backend, frontend, test suite, or CI.
+      options:
+        - label: Backend
+        - label: Frontend
+        - label: Test suite
+        - label: CI
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason
+      description: |
+        What is wrong with the current state and why the work is necessary.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope / Acceptance Criteria
+      description: |
+        Define the expected outcome and boundaries of the work.
+      value: |
+        **In scope**
+        - [ ] ...
+
+        **Out of scope**
+        - ...
+
+        **Acceptance criteria**
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: end-users
+    attributes:
+      label: End Users
+      description: |
+        Identify who will notice or benefit from the change, such as developers, new users, or existing users.
+    validations:
+      required: true
+
+  - type: textarea
+    id: risks-and-rollout
+    attributes:
+      label: Risks and Rollout
+      description: |
+        Identify potential risks, including new dependencies, requirements, integrations, or third-party services.
+      placeholder: |
+        - Risks:
+        - New dependencies or requirements:
+        - Integrations or third-party services:
+        - Rollout or rollback:
+    validations:
+      required: true
+
+  - type: textarea
+    id: links
+    attributes:
+      label: Links and Sources
+      description: |
+        Include relevant references and explain why each one matters. Point to
+        the specific section or portion that informs the proposed work. Examples
+        include related issues or pull requests, external specs or API docs,
+        design notes, papers, screenshots, online articles, and repo markdown files and documentation.
+      placeholder: |
+        - [Source title](https://example.com): why it is relevant; the specific
+          section or portion that informs this request.
+        - Related issue or pull request: #...
+    validations:
+      required: false
